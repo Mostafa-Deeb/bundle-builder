@@ -1,0 +1,9 @@
+.builder {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.anchor {
+  scroll-margin-top: 16px;
+}

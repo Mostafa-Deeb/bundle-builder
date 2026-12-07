@@ -1,0 +1,123 @@
+.step {
+  border-bottom: 1px solid var(--color-divider);
+  scroll-margin-top: 16px;
+}
+
+.open {
+  padding-bottom: 20px;
+  background: var(--color-panel);
+  border-bottom-color: transparent;
+  border-radius: var(--radius-panel);
+}
+
+.eyebrow {
+  margin: 0;
+  padding: 14px 14px 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 14px;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+  border-radius: var(--radius-card);
+}
+
+.icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--color-text-faint);
+}
+
+.title {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-brand-text);
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 10px;
+  height: 6px;
+}
+
+.body {
+  padding: 0 14px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Two per row; an odd last card sits centered, like the Battery Cam Pro in the design. */
+.grid > * {
+  flex: 0 1 calc(50% - 8px);
+  min-width: 0;
+}
+
+.next {
+  display: block;
+  margin: 18px auto 0;
+  padding: 8px 22px;
+  font-size: 17px;
+  color: var(--color-brand-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-button);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.next:hover {
+  color: #fff;
+  background: var(--color-brand);
+}
+
+.next:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .grid > * {
+    flex-basis: 100%;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+}

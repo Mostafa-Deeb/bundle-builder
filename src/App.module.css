@@ -1,0 +1,28 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 395px;
+  gap: 28px;
+  align-items: start;
+  max-width: 1213px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.aside {
+  position: sticky;
+  top: 24px;
+  padding: 20px;
+  background: var(--color-panel);
+  border-radius: var(--radius-panel);
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 24px;
+  }
+
+  .aside {
+    position: static;
+  }
+}

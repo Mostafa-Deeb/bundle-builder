@@ -1,0 +1,79 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 14px 12px;
+  background: var(--color-surface);
+  /* Transparent border keeps the size the same when the card becomes selected. */
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+}
+
+.card[data-selected] {
+  border-color: var(--color-brand-border);
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--color-badge);
+  border-radius: 999px;
+}
+
+.media {
+  align-self: center;
+  padding-top: 16px;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+@media (max-width: 400px) {
+  .card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 10px;
+  }
+}

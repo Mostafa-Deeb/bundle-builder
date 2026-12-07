@@ -1,0 +1,11 @@
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-text-faint);
+  background: var(--color-placeholder);
+  border-radius: 6px;
+}
