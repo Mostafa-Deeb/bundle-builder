@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 /**
  * Serves GET /api/catalog from src/data/catalog.json in `vite dev` and `vite preview`,
@@ -23,9 +23,14 @@ function catalogApi(): Plugin {
 
 export default defineConfig({
   plugins: [react(), catalogApi()],
+  build: {
+    // Vite 8's default, stated explicitly: Chrome/Edge 111+, Firefox 114+, Safari 16.4+ (incl. iOS).
+    target: 'baseline-widely-available',
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: true,
+    exclude: [...configDefaults.exclude, 'e2e/**'],
   },
 })

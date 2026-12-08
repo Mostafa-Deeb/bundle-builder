@@ -80,12 +80,14 @@
   color: var(--color-text);
 }
 
+/* Figma sets 0.6px tracking for Gilroy. With Gantari, 0.5px keeps the same line breaks in every
+   engine: at 0.6px the Battery Cam text only just fits 3 lines and newer Chromium wraps it to 4. */
 .description {
   margin: 0;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   color: var(--color-description);
 }
 

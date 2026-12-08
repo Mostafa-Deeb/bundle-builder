@@ -11,14 +11,17 @@ npm ci
 npm run dev     # http://localhost:5173
 ```
 
-| Script                          | What it does                                   |
-| ------------------------------- | ---------------------------------------------- |
-| `npm run dev`                   | Dev server, including `GET /api/catalog`       |
-| `npm run build` / `preview`     | Type-check and build to `dist/`, then serve it |
-| `npm test`                      | Vitest + Testing Library (82 tests)            |
-| `npm run lint` / `format:check` | oxlint / Prettier                              |
+| Script                          | What it does                                     |
+| ------------------------------- | ------------------------------------------------ |
+| `npm run dev`                   | Dev server, including `GET /api/catalog`         |
+| `npm run build` / `preview`     | Type-check and build to `dist/`, then serve it   |
+| `npm test`                      | Vitest + Testing Library (82 tests)              |
+| `npm run test:e2e`              | Playwright in Chromium, Firefox, WebKit + phones |
+| `npm run lint` / `format:check` | oxlint / Prettier                                |
 
-CI (GitHub Actions) runs lint, the format check, the tests and the build on every push.
+CI (GitHub Actions) runs lint, the format check, the unit tests, the build and the end-to-end tests on every push.
+
+**Supported browsers:** Chrome/Edge 111+, Firefox 114+, Safari 16.4+ (macOS and iOS), which is Vite's "Baseline Widely Available" build target. The end-to-end tests run the main flows (seeded load, per-color quantities, card/panel sync, accordion, save and reload, API failure and retry, layouts from 320px to 1440px) in Chromium, Firefox and WebKit, plus Pixel 7 and iPhone 13 emulation. Locally, WebKit needs `npx playwright install --with-deps webkit` once.
 
 ## Overview
 
@@ -35,7 +38,7 @@ CI (GitHub Actions) runs lint, the format check, the tests and the build on ever
 ## Decisions and tradeoffs
 
 - **Figma's total doesn't match its prices.** The panel shows Pan v3 ×2 at $47.98, but the card says $34.98 each. Totals come from the data, so the first load shows **$209.87** (was $260.79, saving $50.92) instead of $187.89.
-- **Font:** Gilroy and TT Norms Pro are commercial, so I used Gantari (`@fontsource`), the closest free match in width.
+- **Font:** Gilroy and TT Norms Pro are commercial, so I used Gantari (`@fontsource`), the closest free match in width. Card descriptions use 0.5px letter spacing (Figma: 0.6px for Gilroy), so line breaks are the same in every engine.
 - **Undesigned states:** steps 2–4 and the mobile open step reuse the card layout, and the plan's logo is shown as an icon tile. The plan, sensor and microSD descriptions and the Learn More links are placeholders.
 - **Plan row without a stepper.** The brief says every panel line has a stepper, but the Figma plan row has none, and a monthly plan only makes sense once. The plan is limited to 1 and can be added or removed from its card in Step 2.
 - **Figma inconsistencies, normalized:** a 13px image gap on every card (Figma uses 19px on selected cards only), and the minus button stays enabled at 1 so 1 → 0 removes an item.
@@ -49,6 +52,5 @@ CI (GitHub Actions) runs lint, the format check, the tests and the build on ever
 ## Not done / next steps
 
 - Licensed Gilroy and TT Norms Pro fonts.
-- End-to-end tests in real browsers (only Chrome was checked by hand).
 - For large catalogs: the React Compiler and per-card store subscriptions, so a click re-renders only the affected card.
 - Checkout and Learn More are placeholders.
