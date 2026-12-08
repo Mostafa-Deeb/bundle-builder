@@ -66,3 +66,12 @@ export function loadSavedSystem(catalog: Catalog): SelectionState | null {
     activeVariants: sanitizeActiveVariants(catalog, saved.activeVariants),
   }
 }
+
+/** Removes the saved system. Used by the error screen's "Start over". */
+export function clearSavedSystem(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Storage is unavailable, so there is nothing saved to clear.
+  }
+}
