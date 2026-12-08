@@ -1,3 +1,14 @@
+:root {
+  --accordion-duration: 280ms;
+  --accordion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --accordion-duration: 0ms;
+  }
+}
+
 /* Collapsed step (Frame 541): label, 5px gap, bordered header (Frame 25). */
 .step {
   display: flex;
@@ -6,6 +17,12 @@
 }
 
 /* Open step (Frame 538): #EDF4FF, radius 10, 15px top padding. */
+.step {
+  transition:
+    background-color var(--accordion-duration) var(--accordion-easing),
+    padding-top var(--accordion-duration) var(--accordion-easing);
+}
+
 .open {
   padding-top: 15px;
   background: var(--color-panel);
@@ -35,6 +52,7 @@
 }
 
 .open .frame {
+  padding-bottom: 15.5px;
   border-bottom: 0;
 }
 
@@ -98,20 +116,63 @@
   display: inline;
 }
 
-/* 12×12 frame with a 10×7 triangle inside. */
+/* 12×12 frame with a 10×7 triangle inside (2px from the top when up, 3px when rotated down). */
 .chevron {
   width: 12px;
   height: 12px;
   padding: 2px 1px 3px;
+  transform: rotate(180deg);
+  transition: transform var(--accordion-duration) var(--accordion-easing);
 }
 
-/* Frame 25 children: header, grid, Next button with 15px between them. */
+.open .chevron {
+  transform: none;
+}
+
+/* Height animation: the row goes from 0fr to 1fr, so no JavaScript measuring is needed. */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--accordion-duration) var(--accordion-easing);
+}
+
+.open .collapse {
+  grid-template-rows: 1fr;
+}
+
+.collapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.collapseInner > .body {
+  opacity: 0;
+  /* Hidden once the collapse finishes: a second guard next to `inert`, so closed cards can't be
+     focused or found with Ctrl+F in any browser. */
+  visibility: hidden;
+  transition:
+    opacity var(--accordion-duration) var(--accordion-easing),
+    visibility 0s linear var(--accordion-duration);
+}
+
+.open .collapseInner > .body {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--accordion-duration) var(--accordion-easing),
+    visibility 0s;
+}
+
+/* Frame 25 children: header, grid, Next button with 15px between them.
+   The 4px bottom padding keeps the Next button's focus ring inside the clipped area;
+   the open frame's bottom padding is 4px smaller to compensate. */
 .body {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 15px;
   margin-top: 15px;
+  padding-bottom: 4px;
 }
 
 /* Rows of two 361.5px cards with 15px gaps; the odd fifth card (fixed 360) sits centered. */

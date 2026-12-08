@@ -4,6 +4,9 @@ import type { Product } from '../../types/catalog'
 import styles from './Builder.module.css'
 import { StepSection } from './StepSection'
 
+/** Matches --accordion-duration in StepSection.module.css. */
+const ACCORDION_MS = 280
+
 export function Builder() {
   const { catalog } = useSelection()
   const { steps, products } = catalog
@@ -19,9 +22,14 @@ export function Builder() {
 
   const openStep = (id: string) => {
     setOpenId(id)
-    // Bring the newly opened step into view once it has rendered.
-    requestAnimationFrame(() =>
-      document.getElementById(`step-${id}`)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }),
+    // Wait for the collapse/expand animation to settle, then scroll only if the step is out of view.
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    window.setTimeout(
+      () =>
+        document
+          .getElementById(`step-${id}`)
+          ?.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }),
+      reduceMotion ? 0 : ACCORDION_MS,
     )
   }
 

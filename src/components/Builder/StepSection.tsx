@@ -43,25 +43,36 @@ export function StepSection({ step, number, total, products, open, onToggle, nex
             <span className={styles.state}>
               {/* Desktop shows the count on the open step only; the mobile design shows it on every step. */}
               <span className={styles.count}>{count} selected</span>
-              <Chevron up={open} className={styles.chevron} />
+              <Chevron className={styles.chevron} />
             </span>
           </button>
         </h2>
 
-        {open && (
-          <div id={panelId} role="region" aria-labelledby={headerId} className={styles.body}>
-            <div className={styles.grid}>
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+        {/* Always rendered so the height can animate. While closed it is inert (no focus, no clicks)
+            and hidden from assistive technology. */}
+        <div className={styles.collapse}>
+          <div className={styles.collapseInner}>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={headerId}
+              aria-hidden={!open || undefined}
+              inert={!open}
+              className={styles.body}
+            >
+              <div className={styles.grid}>
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+              {next && (
+                <button type="button" className={styles.next} onClick={next.onClick}>
+                  Next: {next.title}
+                </button>
+              )}
             </div>
-            {next && (
-              <button type="button" className={styles.next} onClick={next.onClick}>
-                Next: {next.title}
-              </button>
-            )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   )
