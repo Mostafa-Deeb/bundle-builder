@@ -28,6 +28,19 @@
   border-radius: var(--radius-image);
 }
 
+/* Logos (the plan) have no product photo: show them at icon size in a square tile. */
+.iconMedia {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--color-panel);
+  border-radius: var(--radius-image);
+}
+
+.iconMedia .image {
+  width: 48px;
+}
+
 /* Frame 1420: 2/6 padding, radius 10, Gilroy-SemiBold 12. */
 .badge {
   position: absolute;
@@ -87,4 +100,57 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+
+/* Tablet (Frame 1736): image on top, content below, stepper and prices pinned to the bottom. */
+@media (min-width: 641px) and (max-width: 1179px) {
+  /* Frame 1736 card: padding 15/11 and a 2px inside stroke (13/9 + 2px border), 19px gap. */
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+    padding: 13px 9px;
+  }
+
+  /* Full-width image area so the badge sits in the card's top-left corner, as in Frame 1736.
+     A fixed 151px height (the tallest photo) keeps every title on the same line. */
+  .media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 151px;
+  }
+
+  .media .image {
+    width: 101px;
+  }
+
+  .iconMedia .image {
+    width: 48px;
+  }
+
+  .content {
+    flex: 1;
+  }
+
+  .footer {
+    margin-top: auto;
+  }
+}
+
+/* Phone, one card per row: the text column fills the card instead of leaving the space
+   beside a fixed 205px column empty. On very narrow phones the price drops below the stepper. */
+@media (max-width: 640px) {
+  .content {
+    flex: 1;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+  }
+
+  .footer > :last-child {
+    margin-left: auto;
+  }
 }

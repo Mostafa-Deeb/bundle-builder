@@ -49,6 +49,19 @@
   }
 }
 
+/* Tablet cards (Frame 1736): struck and current prices on one line, wrapping when a
+   narrow card can't fit both (e.g. the monthly plan prices). */
+@media (min-width: 641px) and (max-width: 1179px) {
+  .card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 3px 5px;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .panel {
     font-size: 12px;

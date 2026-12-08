@@ -38,3 +38,11 @@
   object-fit: contain;
   border-radius: var(--radius-image);
 }
+
+/* Very narrow phones (320px) can't fit three chips on one line. Tablet cards are a fixed
+   224.6px, so their chips stay on one line as in Frame 1736. */
+@media (max-width: 640px) {
+  .chips {
+    flex-wrap: wrap;
+  }
+}

@@ -154,7 +154,18 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 760px) {
+/* Tablet (Frame 1736): vertical cards at Figma's 224.6px, in centered rows.
+   Frame 1736 shows 5 in a row, but it is 1213px wide inside a 1440px page: 5 cards need
+   ~1245px of window, so tablets (up to 1179px) get 2–4 per row at the exact card width
+   instead of shrinking the cards. They shrink only when 2 don't fit. */
+@media (min-width: 641px) and (max-width: 1179px) {
+  .grid > *,
+  .grid > :last-child:nth-child(odd) {
+    flex: 0 1 224.6px;
+  }
+}
+
+@media (max-width: 640px) {
   .grid > *,
   .grid > :last-child:nth-child(odd) {
     flex-basis: 100%;

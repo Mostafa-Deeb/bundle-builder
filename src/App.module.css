@@ -19,10 +19,10 @@
   white-space: nowrap;
 }
 
-/* Tablet: one centered column. */
+/* Tablet (Frame 1736): one column, builder above the review panel, up to 1213px wide. */
 @media (max-width: 1179px) {
   .layout {
-    grid-template-columns: minmax(0, 768px);
+    grid-template-columns: minmax(0, 1213px);
     row-gap: 29px;
   }
 }

@@ -138,7 +138,9 @@
       "compareAt": 12.99,
       "billing": "monthly",
       "titleAccent": "Unlimited",
-      "maxQuantity": 1
+      "maxQuantity": 1,
+      "imageStyle": "icon",
+      "description": "Cloud video history and smart alerts for all your cameras."
     },
     {
       "id": "sense-motion-sensor",

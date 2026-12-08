@@ -17,6 +17,8 @@ export interface Product {
   titleAccent?: string
   description?: string
   image: string
+  /** "icon" shows a small logo in a tile on the card instead of stretching it like a photo. */
+  imageStyle?: 'photo' | 'icon'
   learnMoreUrl?: string
   price: number
   compareAt?: number | null

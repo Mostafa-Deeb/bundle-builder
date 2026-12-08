@@ -1,3 +1,4 @@
+import { cx } from '../../lib/cx'
 import { discountPercent } from '../../lib/pricing'
 import { useProductCard } from '../../state/selectionContext'
 import type { Product } from '../../types/catalog'
@@ -16,7 +17,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className={styles.card} data-selected={quantity > 0 || undefined} aria-label={product.title}>
       {/* In Figma the badge is a child of the image, pinned to its top-left corner. */}
-      <div className={styles.media}>
+      <div className={cx(styles.media, product.imageStyle === 'icon' && styles.iconMedia)}>
         <ProductImage key={image} src={image} alt={product.title} className={styles.image} />
         {badge !== null && <span className={styles.badge}>Save {badge}%</span>}
       </div>
