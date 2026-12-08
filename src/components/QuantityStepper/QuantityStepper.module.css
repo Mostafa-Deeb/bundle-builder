@@ -1,7 +1,11 @@
+/* Frame 1422: 80px wide, 4px vertical padding, 20px buttons, 10px gaps. */
 .stepper {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 10px;
+  width: 80px;
+  padding: 4px 0;
 }
 
 .button {
@@ -10,19 +14,17 @@
   width: 20px;
   height: 20px;
   padding: 0;
-  font-size: 14px;
-  line-height: 1;
-  color: var(--color-text);
-  background: var(--color-stepper);
-  border: 1px solid transparent;
-  border-radius: 3px;
+  color: var(--gray-700);
+  background: var(--gray-200);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-stepper);
 }
 
 .button:disabled {
   cursor: not-allowed;
-  color: var(--color-text-faint);
+  color: var(--gray-400);
   background: var(--color-surface);
-  border-color: var(--color-border);
+  border-color: var(--gray-300);
 }
 
 .button:focus-visible {
@@ -30,9 +32,19 @@
   outline-offset: 1px;
 }
 
+.glyph {
+  width: 8px;
+  height: 8px;
+  fill: currentColor;
+}
+
+/* Gilroy-Medium 16/20, Obsidian. */
 .value {
-  min-width: 1ch;
+  width: 20px;
   font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
   text-align: center;
+  color: var(--color-ink);
   font-variant-numeric: tabular-nums;
 }

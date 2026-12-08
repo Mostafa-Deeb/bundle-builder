@@ -19,7 +19,7 @@ export default function App() {
   return (
     <SelectionProvider catalog={catalog}>
       <main className={styles.layout}>
-        <h1 className="sr-only">Build your security system</h1>
+        <h1 className={styles.heading}>Let’s get started!</h1>
         <Builder />
         <ReviewPlaceholder />
       </main>

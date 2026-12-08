@@ -1,9 +1,9 @@
 {
   "steps": [
-    { "id": "cameras", "title": "Choose your cameras", "icon": "camera", "category": "cameras" },
-    { "id": "plan", "title": "Choose your plan", "icon": "shield", "category": "plan" },
-    { "id": "sensors", "title": "Choose your sensors", "icon": "sensor", "category": "sensors" },
-    { "id": "protection", "title": "Add extra protection", "icon": "grid", "category": "accessories" }
+    { "id": "cameras", "title": "Choose your cameras", "icon": "/images/icon-step-cameras.svg", "category": "cameras" },
+    { "id": "plan", "title": "Choose your plan", "icon": "/images/icon-step-plan.svg", "category": "plan" },
+    { "id": "sensors", "title": "Choose your sensors", "icon": "/images/icon-step-sensors.svg", "category": "sensors" },
+    { "id": "protection", "title": "Add extra protection", "icon": "/images/icon-step-protection.svg", "category": "accessories" }
   ],
   "products": [
     {

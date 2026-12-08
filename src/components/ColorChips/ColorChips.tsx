@@ -7,11 +7,18 @@ interface Props {
   activeId?: string
   onSelect: (variantId: string) => void
   productTitle: string
+  /** The design only paints the active chip teal on selected cards. */
+  highlightActive?: boolean
 }
 
-export function ColorChips({ variants, activeId, onSelect, productTitle }: Props) {
+export function ColorChips({ variants, activeId, onSelect, productTitle, highlightActive = true }: Props) {
   return (
-    <div className={styles.chips} role="group" aria-label={`Color, ${productTitle}`}>
+    <div
+      className={styles.chips}
+      role="group"
+      aria-label={`Color, ${productTitle}`}
+      data-highlight={highlightActive || undefined}
+    >
       {variants.map((variant) => (
         <button
           key={variant.id}

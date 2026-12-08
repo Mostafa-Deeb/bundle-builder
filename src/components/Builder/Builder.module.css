@@ -1,9 +1,21 @@
+/* Frame 8234: vertical, 13px between steps. The mobile design stacks steps with no gap. */
 .builder {
   display: flex;
   flex-direction: column;
+  gap: 13px;
   min-width: 0;
 }
 
 .anchor {
   scroll-margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .builder {
+    gap: 0;
+  }
+
+  .anchor + .anchor {
+    padding-top: 5px;
+  }
 }

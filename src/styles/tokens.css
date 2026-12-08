@@ -1,31 +1,50 @@
-/* Approximated from screenshots. Replace with exact values from the Figma Properties panel. */
+/* Values from the Figma file (Frame 1735 desktop, "iPhone 13 & 14 - 35" mobile). */
 :root {
-  --color-brand: #4b2bd9;
-  --color-brand-text: #4b2bd9;
-  --color-brand-border: #7d6ef0;
-  --color-badge: #4b2bd9;
-  --color-link: #2c2cd9;
+  /* Brand */
+  --color-brand: #4e2fd2; /* core/wyze purple */
+  --color-brand-border: rgb(78 47 210 / 70%);
+  --color-brand-tint: rgb(78 47 210 / 6%);
 
+  /* Surfaces */
   --color-surface: #ffffff;
-  --color-panel: #eef1fc;
+  --color-panel: #edf4ff;
+
+  /* Text */
+  --color-ink: #0b0d10; /* Gray-C/Obsidian: step titles, numbers, line names */
+  --color-text: #1f1f1f; /* card titles, chip labels, dividers */
+  --color-label: #484848; /* STEP N OF 4, REVIEW */
+  --color-price: #575757; /* utility/gray-70 */
+  --color-sale: #d8392b;
+  --color-success: #0aa288;
+  /* Mixed-fill text in Figma (no value shown); chosen to match the render. */
+  --color-description: #484848;
+  --color-link: #2b45e0;
+
+  /* Gray-C scale */
+  --gray-200: #f0f4f7;
+  --gray-300: #e6ebf0;
+  --gray-400: #ced6de;
+  --gray-500: #a8b2bd;
+  --gray-600: #6f7882;
+  --gray-700: #525963;
+
+  /* Chips */
+  --color-chip-border: #cccccc;
+  --color-chip-active-border: #0aa288;
+  --color-chip-active-bg: rgb(29 240 187 / 4%);
+
   --color-placeholder: #f2f2f5;
-  --color-stepper: #f0f0f2;
 
-  --color-text: #1a1a1a;
-  --color-text-muted: #4a4a4a;
-  --color-text-faint: #9a9a9a;
-  --color-divider: #cfcfd6;
-  --color-border: #dcdce0;
+  /* Gilroy (design font) is commercial; Gantari is the closest free match in width. */
+  --font-sans: 'Gantari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --color-sale: #e53935;
-  --color-success: #12a150;
-  --color-chip-active: #39b8a3;
-  --color-chip-active-bg: #effaf8;
+  --radius-card: 10px;
+  --radius-panel: 10px;
+  --radius-image: 5px;
+  --radius-chip: 2px;
+  --radius-stepper: 4px;
+  --radius-next: 7px;
+  --radius-badge: 10px;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-
-  --radius-card: 8px;
-  --radius-panel: 12px;
-  --radius-chip: 4px;
-  --radius-button: 6px;
+  --divider: 0.5px solid var(--color-text);
 }

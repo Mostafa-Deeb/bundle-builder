@@ -15,25 +15,26 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className={styles.card} data-selected={quantity > 0 || undefined} aria-label={product.title}>
-      {badge !== null && <span className={styles.badge}>Save {badge}%</span>}
-
+      {/* In Figma the badge is a child of the image, pinned to its top-left corner. */}
       <div className={styles.media}>
         <ProductImage key={image} src={image} alt={product.title} className={styles.image} />
+        {badge !== null && <span className={styles.badge}>Save {badge}%</span>}
       </div>
 
-      <div className={styles.body}>
-        <h3 className={styles.title}>{product.title}</h3>
-
-        {product.description && (
-          <p className={styles.description}>
-            {product.description}{' '}
-            {product.learnMoreUrl && (
-              <a className={styles.link} href={product.learnMoreUrl}>
-                Learn More<span className="sr-only"> about {product.title}</span>
-              </a>
-            )}
-          </p>
-        )}
+      <div className={styles.content}>
+        <div className={styles.text}>
+          <h3 className={styles.title}>{product.title}</h3>
+          {product.description && (
+            <p className={styles.description}>
+              {product.description}{' '}
+              {product.learnMoreUrl && (
+                <a className={styles.link} href={product.learnMoreUrl}>
+                  Learn More<span className="sr-only"> about {product.title}</span>
+                </a>
+              )}
+            </p>
+          )}
+        </div>
 
         {product.variants?.length ? (
           <ColorChips
@@ -41,6 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
             activeId={variant?.id}
             onSelect={selectVariant}
             productTitle={product.title}
+            highlightActive={quantity > 0}
           />
         ) : null}
 

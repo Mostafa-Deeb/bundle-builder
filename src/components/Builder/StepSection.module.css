@@ -1,37 +1,56 @@
+/* Collapsed step (Frame 541): label, 5px gap, bordered header (Frame 25). */
 .step {
-  border-bottom: 1px solid var(--color-divider);
-  scroll-margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
+/* Open step (Frame 538): #EDF4FF, radius 10, 15px top padding. */
 .open {
-  padding-bottom: 20px;
+  padding-top: 15px;
   background: var(--color-panel);
-  border-bottom-color: transparent;
   border-radius: var(--radius-panel);
 }
 
-.eyebrow {
+.label {
   margin: 0;
-  padding: 14px 14px 8px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  padding: 0 15px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--color-text-muted);
-  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-label);
+}
+
+.open .label {
+  font-size: 12px;
+}
+
+/* Figma strokes are inside the box: 19.5px + 0.5px border = 20px padding. */
+.frame {
+  padding: 19.5px 15px;
+  border-top: var(--divider);
+  border-bottom: var(--divider);
+}
+
+.open .frame {
+  border-bottom: 0;
 }
 
 .heading {
   margin: 0;
   font-size: inherit;
-  font-weight: 400;
+  font-weight: inherit;
 }
 
 .toggle {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
-  padding: 18px 14px;
+  padding: 0;
   text-align: left;
   color: inherit;
   background: none;
@@ -40,71 +59,94 @@
 
 .toggle:focus-visible {
   outline: 2px solid var(--color-brand);
-  outline-offset: -2px;
-  border-radius: var(--radius-card);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .icon {
   flex: none;
   width: 26px;
   height: 26px;
-  color: var(--color-text-faint);
+  object-fit: contain;
 }
 
 .title {
   flex: 1;
+  min-width: 0;
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ink);
 }
 
 .state {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-size: 14px;
-  color: var(--color-brand-text);
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-brand);
   white-space: nowrap;
 }
 
+.count {
+  display: none;
+}
+
+.open .count {
+  display: inline;
+}
+
+/* 12×12 frame with a 10×7 triangle inside. */
 .chevron {
-  width: 10px;
-  height: 6px;
+  width: 12px;
+  height: 12px;
+  padding: 2px 1px 3px;
 }
 
+/* Frame 25 children: header, grid, Next button with 15px between them. */
 .body {
-  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
 }
 
+/* Rows of two 361.5px cards with 15px gaps; the odd fifth card (fixed 360) sits centered. */
 .grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 15px;
+  width: 100%;
 }
 
-/* Two per row; an odd last card sits centered, like the Battery Cam Pro in the design. */
 .grid > * {
-  flex: 0 1 calc(50% - 8px);
+  flex: 0 1 calc(50% - 7.5px);
   min-width: 0;
 }
 
+.grid > :last-child:nth-child(odd) {
+  flex-basis: 360px;
+}
+
 .next {
-  display: block;
-  margin: 18px auto 0;
-  padding: 8px 22px;
-  font-size: 17px;
-  color: var(--color-brand-text);
-  background: var(--color-surface);
+  height: 39px;
+  padding: 5px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--color-brand);
+  background: transparent;
   border: 1px solid var(--color-brand);
-  border-radius: var(--radius-button);
-  transition:
-    background-color 0.15s,
-    color 0.15s;
+  border-radius: var(--radius-next);
+  transition: background-color 0.15s;
 }
 
 .next:hover {
-  color: #fff;
-  background: var(--color-brand);
+  background: var(--color-brand-tint);
 }
 
 .next:focus-visible {
@@ -112,12 +154,33 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 700px) {
-  .grid > * {
+@media (max-width: 760px) {
+  .grid > *,
+  .grid > :last-child:nth-child(odd) {
     flex-basis: 100%;
+  }
+}
+
+/* Mobile design: full-bleed steps, 10px labels, 18px titles, 20px icons, count on every step. */
+@media (max-width: 640px) {
+  .open {
+    border-radius: 0;
+  }
+
+  .open .label {
+    font-size: 10px;
   }
 
   .title {
     font-size: 18px;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .count {
+    display: inline;
   }
 }

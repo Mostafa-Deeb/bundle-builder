@@ -1,11 +1,22 @@
+/* Desktop (Frame 1735): 768 builder + 29 gap + 399 panel, 122px side margins at 1440, 49px top. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 395px;
-  gap: 28px;
+  grid-template-columns: minmax(0, 768px) 399px;
+  justify-content: center;
+  column-gap: 29px;
   align-items: start;
-  max-width: 1213px;
-  margin: 0 auto;
-  padding: 48px 16px;
+  padding: 49px 16px;
+}
+
+/* Only the mobile design shows this heading. */
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .aside {
@@ -16,13 +27,43 @@
   border-radius: var(--radius-panel);
 }
 
-@media (max-width: 1024px) {
+/* Tablet: one centered column. */
+@media (max-width: 1179px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 24px;
+    grid-template-columns: minmax(0, 768px);
+    row-gap: 29px;
   }
 
   .aside {
     position: static;
+  }
+}
+
+/* Mobile ("iPhone 13 & 14 - 35"): full-bleed, 31px top padding, 20px under the heading. */
+@media (max-width: 640px) {
+  .layout {
+    padding: 31px 0 0;
+    row-gap: 20px;
+  }
+
+  .heading {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    padding: 0 21px;
+    font-size: 31.88px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.06px;
+    text-align: center;
+    color: var(--color-text);
+  }
+
+  .aside {
+    border-radius: 0;
   }
 }
