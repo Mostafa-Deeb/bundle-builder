@@ -121,4 +121,12 @@ describe('Product cards', () => {
     await user.click(stepButton(/^choose your plan/i))
     expect(within(card('Cam Unlimited')).getByText('$9.99/mo')).toBeInTheDocument()
   })
+
+  it('keeps the page in place when a placeholder Learn More link is clicked', async () => {
+    const { user } = setup()
+    const link = within(card('Wyze Cam v4')).getAllByRole('link')[0]
+    const before = window.location.href
+    await user.click(link)
+    expect(window.location.href).toBe(before)
+  })
 })

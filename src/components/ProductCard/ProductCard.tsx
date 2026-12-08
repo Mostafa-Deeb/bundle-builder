@@ -29,7 +29,12 @@ export function ProductCard({ product }: { product: Product }) {
             <p className={styles.description}>
               {product.description}{' '}
               {product.learnMoreUrl && (
-                <a className={styles.link} href={product.learnMoreUrl}>
+                <a
+                  className={styles.link}
+                  href={product.learnMoreUrl}
+                  // "#" is a placeholder in the data: don't jump to the top of the page.
+                  onClick={product.learnMoreUrl === '#' ? (event) => event.preventDefault() : undefined}
+                >
                   Learn More<span className="sr-only"> about {product.title}</span>
                 </a>
               )}
