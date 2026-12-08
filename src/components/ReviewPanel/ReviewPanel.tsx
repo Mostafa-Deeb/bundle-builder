@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { formatPrice, productIdOf } from '../../lib/pricing'
 import { useReview, useSelection } from '../../state/selectionContext'
 import type { ReviewGroup } from '../../state/selection'
+import { useSaveSystem } from '../../state/useSaveSystem'
 import { Price } from '../Price/Price'
 import { PlanLine, ReviewLine } from './ReviewLine'
 import styles from './ReviewPanel.module.css'
 
 interface Props {
-  onSave?: () => void
-  /** Short confirmation shown under the link after saving. */
-  saveMessage?: string
+  /** The page loaded a saved system, so greet the shopper. */
+  restored?: boolean
 }
 
 function Group({ group }: { group: ReviewGroup }) {
@@ -44,9 +44,10 @@ function Group({ group }: { group: ReviewGroup }) {
   )
 }
 
-export function ReviewPanel({ onSave, saveMessage }: Props) {
+export function ReviewPanel({ restored = false }: Props) {
   const { catalog } = useSelection()
   const { groups, totals, monthlyPayment } = useReview()
+  const { save, message: saveMessage } = useSaveSystem(restored)
   const [checkoutMessage, setCheckoutMessage] = useState('')
   const { shipping, guarantee } = catalog
 
@@ -130,7 +131,7 @@ export function ReviewPanel({ onSave, saveMessage }: Props) {
             </p>
           </div>
 
-          <button type="button" className={styles.saveLink} onClick={onSave}>
+          <button type="button" className={styles.saveLink} onClick={save}>
             Save my system for later
           </button>
           <p className={styles.status} role="status">
