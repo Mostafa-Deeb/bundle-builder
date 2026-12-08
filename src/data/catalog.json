@@ -1,9 +1,29 @@
 {
   "steps": [
-    { "id": "cameras", "title": "Choose your cameras", "icon": "/images/icon-step-cameras.svg", "category": "cameras" },
-    { "id": "plan", "title": "Choose your plan", "icon": "/images/icon-step-plan.svg", "category": "plan" },
-    { "id": "sensors", "title": "Choose your sensors", "icon": "/images/icon-step-sensors.svg", "category": "sensors" },
-    { "id": "protection", "title": "Add extra protection", "icon": "/images/icon-step-protection.svg", "category": "accessories" }
+    {
+      "id": "cameras",
+      "title": "Choose your cameras",
+      "icon": "/images/icon-step-cameras.svg",
+      "category": "cameras"
+    },
+    {
+      "id": "plan",
+      "title": "Choose your plan",
+      "icon": "/images/icon-step-plan.svg",
+      "category": "plan"
+    },
+    {
+      "id": "sensors",
+      "title": "Choose your sensors",
+      "icon": "/images/icon-step-sensors.svg",
+      "category": "sensors"
+    },
+    {
+      "id": "protection",
+      "title": "Add extra protection",
+      "icon": "/images/icon-step-protection.svg",
+      "category": "accessories"
+    }
   ],
   "products": [
     {
@@ -16,9 +36,21 @@
       "price": 27.98,
       "compareAt": 35.98,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/cam-v4-white.png" },
-        { "id": "grey", "label": "Grey", "swatch": "/images/cam-v4-grey.png" },
-        { "id": "black", "label": "Black", "swatch": "/images/cam-v4-black.png" }
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/cam-v4-white.png"
+        },
+        {
+          "id": "grey",
+          "label": "Grey",
+          "swatch": "/images/cam-v4-grey.png"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "swatch": "/images/cam-v4-black.png"
+        }
       ]
     },
     {
@@ -31,8 +63,16 @@
       "price": 34.98,
       "compareAt": 39.98,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/cam-pan-v3-white.png" },
-        { "id": "black", "label": "Black", "swatch": "/images/cam-pan-v3-black.png" }
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/cam-pan-v3-white.png"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "swatch": "/images/cam-pan-v3-black.png"
+        }
       ]
     },
     {
@@ -45,8 +85,16 @@
       "price": 69.98,
       "compareAt": 89.98,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/cam-floodlight-v2-white.png" },
-        { "id": "black", "label": "Black", "swatch": "/images/cam-floodlight-v2-black.png" }
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/cam-floodlight-v2-white.png"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "swatch": "/images/cam-floodlight-v2-black.png"
+        }
       ]
     },
     {
@@ -69,18 +117,28 @@
       "price": 89.98,
       "compareAt": null,
       "variants": [
-        { "id": "white", "label": "White", "swatch": "/images/battery-cam-pro-white.png" },
-        { "id": "black", "label": "Black", "swatch": "/images/battery-cam-pro-black.png" }
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/battery-cam-pro-white.png"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "swatch": "/images/battery-cam-pro-black.png"
+        }
       ]
     },
     {
       "id": "cam-unlimited",
       "category": "plan",
       "title": "Cam Unlimited",
-      "image": "/images/cam-unlimited.png",
+      "image": "/images/logo-cam-unlimited.svg",
       "price": 9.99,
       "compareAt": 12.99,
-      "billing": "monthly"
+      "billing": "monthly",
+      "titleAccent": "Unlimited",
+      "maxQuantity": 1
     },
     {
       "id": "sense-motion-sensor",
@@ -108,11 +166,20 @@
       "compareAt": null
     }
   ],
-  "shipping": { "label": "Fast Shipping", "price": 0, "compareAt": 5.99 },
-  "financing": { "text": "as low as $19.19/mo" },
+  "shipping": {
+    "label": "Fast Shipping",
+    "icon": "/images/icon-shipping.svg",
+    "price": 0,
+    "compareAt": 5.99
+  },
+  "financing": {
+    "months": 12
+  },
   "guarantee": {
+    "image": "/images/badge-guarantee.png",
+    "alt": "100% Wyze satisfaction guarantee",
     "title": "30-day hassle-free returns",
-    "text": "If you're not totally in love with the product, we will refund you 100%."
+    "text": "If you’re not totally in love with the product, we will refund you 100%."
   },
   "initialSelection": {
     "cam-v4:white": 1,

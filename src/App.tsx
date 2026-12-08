@@ -1,19 +1,8 @@
 import styles from './App.module.css'
 import { Builder } from './components/Builder/Builder'
+import { ReviewPanel } from './components/ReviewPanel/ReviewPanel'
 import { catalog } from './data/catalog'
-import { formatPrice } from './lib/pricing'
 import { SelectionProvider } from './state/SelectionProvider'
-import { useReview } from './state/selectionContext'
-
-/** Temporary until the review panel is built. */
-function ReviewPlaceholder() {
-  const { totals } = useReview()
-  return (
-    <aside className={styles.aside} aria-label="Your security system">
-      <p>Total: {formatPrice(totals.total)}</p>
-    </aside>
-  )
-}
 
 export default function App() {
   return (
@@ -21,7 +10,7 @@ export default function App() {
       <main className={styles.layout}>
         <h1 className={styles.heading}>Let’s get started!</h1>
         <Builder />
-        <ReviewPlaceholder />
+        <ReviewPanel />
       </main>
     </SelectionProvider>
   )

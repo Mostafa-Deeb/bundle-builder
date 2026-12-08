@@ -1,0 +1,444 @@
+/* Panel (Frame 1736): #EDF4FF, radius 10, 15px top padding, REVIEW label then the inner frame. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 15px;
+  background: var(--color-panel);
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 1180px) {
+  .panel {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  padding: 0 15px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+
+/* Inner frame: 390 wide inside the 399 panel, so 20px left and 29px right, as in Figma. */
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 29px 31px 20px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  color: var(--color-text);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  color: rgb(31 31 31 / 75%);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Each group starts with a 1px #CED6DE line (inside stroke) and 15px of space. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-400);
+}
+
+.groupLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.36px;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Line (Frame 1419): left group (thumbnail, name, stepper; 12px gaps) fills the row,
+   the price column sits outside it, 16px away. */
+.line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lineMain {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius-image);
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shippingIcon {
+  width: 29px;
+  height: 29px;
+}
+
+/* Fill: takes what the thumbnail and stepper leave (156px in the 399px panel),
+   so the stepper always sits next to the price. */
+.name {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.07px;
+  color: var(--color-ink);
+}
+
+/* Plan row: logo + bold name on the left, monthly prices on the right. */
+.planLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.planName {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03px;
+  color: var(--color-ink);
+}
+
+.planLogo {
+  width: 20px;
+  height: 23.7px;
+}
+
+.accent {
+  color: var(--color-brand);
+}
+
+.empty {
+  margin: 0;
+  padding: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--color-label);
+  border-top: 1px solid var(--gray-400);
+}
+
+/* Frame 1733: badge + totals row, congrats + checkout, save link; 8px apart. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.totalsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.badge {
+  flex: none;
+  width: 78px;
+  height: 78px;
+}
+
+.guarantee {
+  display: none;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Frame 17: 5/8 padding, radius 3, cap-height text (18px box). */
+.pill {
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 8px;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--color-brand);
+  border-radius: 3px;
+}
+
+.amounts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.compareTotal {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.045px;
+  color: var(--gray-600);
+}
+
+.total {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.03px;
+  color: var(--color-brand);
+}
+
+/* Frame 4490: 10px top padding, congrats text and the button 4px apart. */
+.checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.congrats {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06px;
+  text-align: center;
+  color: var(--color-success);
+}
+
+/* 48px tall, radius 4, TT Norms Pro Bold 17 in the design. */
+.checkoutButton {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #fff;
+  background: var(--color-brand);
+  border: 0;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+.checkoutButton:hover:not(:disabled) {
+  background: #3f22b8;
+}
+
+.checkoutButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.checkoutButton:focus-visible,
+.saveLink:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.saveLink {
+  align-self: center;
+  padding: 0;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02px;
+  color: var(--color-label);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+.status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--color-label);
+}
+
+.status:empty {
+  display: none;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+/* Tablet: the panel sits under the builder, so the inner padding is symmetric. */
+@media (max-width: 1179px) {
+  .inner {
+    padding-right: 20px;
+  }
+}
+
+/* Tablet with room for two columns (Frame 1736): no REVIEW label, the system on the left,
+   the summary on the right with the returns text beside the badge and the totals below it. */
+@media (min-width: 768px) and (max-width: 1179px) {
+  .panel {
+    padding-top: 0;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .inner {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 20px;
+  }
+
+  /* Frame 1736: system 552 wide (gap 10), summary 486 wide (gap 8); the summary is ~12% narrower. */
+  .details {
+    flex: 552 1 0;
+  }
+
+  .summary {
+    flex: 486 1 0;
+    min-width: 0;
+  }
+
+  .totalsRow {
+    flex-wrap: wrap;
+  }
+
+  .guarantee {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .guaranteeTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 16px;
+    color: var(--color-text);
+  }
+
+  .guaranteeText {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-label);
+  }
+
+  .totals {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Mobile design ("iPhone 13 & 14 - 30"): full-bleed, smaller type. */
+@media (max-width: 640px) {
+  .panel {
+    border-radius: 0;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .name {
+    font-size: 12px;
+  }
+
+  .planName {
+    font-size: 14px;
+  }
+
+  .planLogo {
+    width: 14px;
+    height: 17px;
+  }
+
+  .saveLink {
+    font-size: 12px;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+}

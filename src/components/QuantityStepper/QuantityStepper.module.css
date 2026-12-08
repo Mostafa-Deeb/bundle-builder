@@ -1,4 +1,4 @@
-/* Frame 1422: 80px wide, 4px vertical padding, 20px buttons, 10px gaps. */
+/* Card stepper (Frame 1422): 80px wide, 4px vertical padding, 20px buttons, 10px gaps. */
 .stepper {
   display: inline-flex;
   flex: none;
@@ -47,4 +47,35 @@
   text-align: center;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
+}
+
+/* Review-panel stepper (Frame 4473): 72px, space-between, white buttons, SemiBold 14/16 number. */
+.panel {
+  justify-content: space-between;
+  gap: 0;
+  width: 72px;
+}
+
+.panel .button {
+  color: var(--color-price);
+  background: var(--color-surface);
+  border: 0;
+}
+
+.panel .button:disabled {
+  color: var(--gray-400);
+}
+
+.panel .value {
+  width: auto;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* Locked line (Sense Hub): #F1F1F2 buttons with a 1px #CED6DE stroke. */
+.panel.locked .button:disabled {
+  color: var(--color-price);
+  background: #f1f1f2;
+  border: 1px solid var(--gray-400);
 }

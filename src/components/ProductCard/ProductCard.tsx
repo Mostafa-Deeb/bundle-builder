@@ -8,7 +8,7 @@ import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
 import styles from './ProductCard.module.css'
 
 export function ProductCard({ product }: { product: Product }) {
-  const { variant, quantity, locked, increment, decrement, selectVariant } = useProductCard(product)
+  const { variant, quantity, max, locked, increment, decrement, selectVariant } = useProductCard(product)
   const badge = discountPercent(product.price, product.compareAt)
   const image = variant?.image ?? product.image
   const label = variant ? `${product.title}, ${variant.label}` : product.title
@@ -53,6 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
             onDecrement={decrement}
             label={label}
             locked={locked}
+            max={max}
           />
           <Price price={product.price} compareAt={product.compareAt} monthly={product.billing === 'monthly'} />
         </div>

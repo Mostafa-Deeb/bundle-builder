@@ -28,16 +28,20 @@ export function isValidKey(products: Product[], key: string): boolean {
   return variants.some((v) => v.id === variantId)
 }
 
-const clamp = (n: number) => Math.min(MAX_QUANTITY, Math.max(0, Math.trunc(n)))
+const clamp = (n: number, max = MAX_QUANTITY) => Math.min(max, Math.max(0, Math.trunc(n)))
+
+/** The highest quantity a product allows. */
+export const maxQuantityOf = (product?: Product) => Math.min(product?.maxQuantity ?? MAX_QUANTITY, MAX_QUANTITY)
 
 /** Drops invalid keys and bad quantities. Used for the seed and for anything read from storage. */
 export function sanitizeSelection(products: Product[], raw: unknown): Selection {
   if (!raw || typeof raw !== 'object') return {}
+  const byId = new Map(products.map((p) => [p.id, p]))
   const clean: Selection = {}
   for (const [key, value] of Object.entries(raw)) {
-    if (typeof value !== 'number' || !Number.isFinite(value)) continue
-    const quantity = clamp(value)
-    if (quantity > 0 && isValidKey(products, key)) clean[key] = quantity
+    if (typeof value !== 'number' || !Number.isFinite(value) || !isValidKey(products, key)) continue
+    const quantity = clamp(value, maxQuantityOf(byId.get(productIdOf(key))))
+    if (quantity > 0) clean[key] = quantity
   }
   return clean
 }
@@ -53,8 +57,9 @@ export function createSelectionReducer(products: Product[]) {
   const byId = new Map(products.map((p) => [p.id, p]))
 
   function setQuantity(state: SelectionState, key: string, quantity: number): SelectionState {
-    if (!isValidKey(products, key) || byId.get(productIdOf(key))?.locked) return state
-    const next = clamp(quantity)
+    const product = byId.get(productIdOf(key))
+    if (!isValidKey(products, key) || product?.locked) return state
+    const next = clamp(quantity, maxQuantityOf(product))
     const current = state.selection[key] ?? 0
     if (next === current) return state
     const selection = { ...state.selection }
@@ -124,22 +129,24 @@ export interface ReviewLine {
 export interface ReviewGroup {
   category: Category
   label: string
+  /** The mobile design uses a longer label for some groups. */
+  mobileLabel?: string
   lines: ReviewLine[]
 }
 
 /** Panel order from the design. It differs from the step order. */
-export const REVIEW_GROUPS: { category: Category; label: string }[] = [
+export const REVIEW_GROUPS: { category: Category; label: string; mobileLabel?: string }[] = [
   { category: 'cameras', label: 'Cameras' },
   { category: 'sensors', label: 'Sensors' },
   { category: 'accessories', label: 'Accessories' },
-  { category: 'plan', label: 'Plan' },
+  { category: 'plan', label: 'Plan', mobileLabel: 'Home monitoring plan' },
 ]
 
 const times = (unit: number, quantity: number) => Math.round(unit * 100) * quantity / 100
 
 /** Every line with a quantity above zero, grouped and ordered like the catalog. Empty groups are left out. */
 export function reviewGroups(products: Product[], selection: Selection): ReviewGroup[] {
-  return REVIEW_GROUPS.map(({ category, label }) => {
+  return REVIEW_GROUPS.map(({ category, label, mobileLabel }) => {
     const lines: ReviewLine[] = []
     for (const product of products) {
       if (product.category !== category) continue
@@ -158,6 +165,6 @@ export function reviewGroups(products: Product[], selection: Selection): ReviewG
         })
       }
     }
-    return { category, label, lines }
+    return { category, label, mobileLabel, lines }
   }).filter((group) => group.lines.length > 0)
 }

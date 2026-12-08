@@ -1,9 +1,10 @@
 import { createContext, use, useMemo } from 'react'
-import { computeTotals } from '../lib/pricing'
+import { computeTotals, productIdOf } from '../lib/pricing'
 import type { Catalog, Category, Product } from '../types/catalog'
 import {
   activeVariantOf,
   cardKeyOf,
+  maxQuantityOf,
   quantityOf,
   reviewGroups,
   selectedCount,
@@ -34,6 +35,7 @@ export function useProductCard(product: Product) {
     key,
     variant,
     quantity: quantityOf(state, key),
+    max: maxQuantityOf(product),
     locked: Boolean(product.locked),
     increment: () => dispatch({ type: 'increment', key }),
     decrement: () => dispatch({ type: 'decrement', key }),
@@ -44,9 +46,12 @@ export function useProductCard(product: Product) {
 
 /** A stepper for one line of the review panel. Edits the same state as the card. */
 export function useLineStepper(key: string) {
-  const { state, dispatch } = useSelection()
+  const { catalog, state, dispatch } = useSelection()
+  const product = catalog.products.find((p) => p.id === productIdOf(key))
   return {
     quantity: quantityOf(state, key),
+    max: maxQuantityOf(product),
+    locked: Boolean(product?.locked),
     increment: () => dispatch({ type: 'increment', key }),
     decrement: () => dispatch({ type: 'decrement', key }),
   }
@@ -59,11 +64,13 @@ export function useSelectedCount(category: Category): number {
 
 export function useReview() {
   const { catalog, state } = useSelection()
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const totals = computeTotals(catalog.products, state.selection)
+    const months = Math.max(1, catalog.financing.months)
+    return {
       groups: reviewGroups(catalog.products, state.selection),
-      totals: computeTotals(catalog.products, state.selection),
-    }),
-    [catalog.products, state.selection],
-  )
+      totals,
+      monthlyPayment: Math.round((totals.total / months) * 100) / 100,
+    }
+  }, [catalog, state.selection])
 }

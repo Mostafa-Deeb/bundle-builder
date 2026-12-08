@@ -19,23 +19,11 @@
   white-space: nowrap;
 }
 
-.aside {
-  position: sticky;
-  top: 24px;
-  padding: 20px;
-  background: var(--color-panel);
-  border-radius: var(--radius-panel);
-}
-
 /* Tablet: one centered column. */
 @media (max-width: 1179px) {
   .layout {
     grid-template-columns: minmax(0, 768px);
     row-gap: 29px;
-  }
-
-  .aside {
-    position: static;
   }
 }
 
@@ -61,9 +49,5 @@
     letter-spacing: -0.06px;
     text-align: center;
     color: var(--color-text);
-  }
-
-  .aside {
-    border-radius: 0;
   }
 }

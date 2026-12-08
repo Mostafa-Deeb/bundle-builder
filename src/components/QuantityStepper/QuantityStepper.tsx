@@ -1,3 +1,4 @@
+import { cx } from '../../lib/cx'
 import { MAX_QUANTITY } from '../../state/selection'
 import styles from './QuantityStepper.module.css'
 
@@ -9,6 +10,9 @@ interface Props {
   label: string
   /** Fixed quantity: both buttons are disabled. */
   locked?: boolean
+  max?: number
+  /** Cards and review-panel lines use different stepper designs. */
+  variant?: 'card' | 'panel'
 }
 
 /* 8px glyphs from the Figma "12/minus" and "12/add" icons. */
@@ -25,9 +29,21 @@ const Plus = () => (
   </svg>
 )
 
-export function QuantityStepper({ quantity, onIncrement, onDecrement, label, locked = false }: Props) {
+export function QuantityStepper({
+  quantity,
+  onIncrement,
+  onDecrement,
+  label,
+  locked = false,
+  max = MAX_QUANTITY,
+  variant = 'card',
+}: Props) {
   return (
-    <div className={styles.stepper} role="group" aria-label={`Quantity, ${label}`}>
+    <div
+      className={cx(styles.stepper, styles[variant], locked && styles.locked)}
+      role="group"
+      aria-label={`Quantity, ${label}`}
+    >
       <button
         type="button"
         className={styles.button}
@@ -44,7 +60,7 @@ export function QuantityStepper({ quantity, onIncrement, onDecrement, label, loc
         type="button"
         className={styles.button}
         onClick={onIncrement}
-        disabled={locked || quantity >= MAX_QUANTITY}
+        disabled={locked || quantity >= max}
         aria-label={`Increase quantity of ${label}`}
       >
         <Plus />

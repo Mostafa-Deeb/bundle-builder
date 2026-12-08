@@ -1,14 +1,14 @@
-/* Frame 577: struck price above the current price, 3px apart, right-aligned. */
+/* Frame 577: struck price above the current price, right-aligned. */
 .price {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 3px;
   white-space: nowrap;
 }
 
-/* Builder card: Gilroy-Regular 16, 0.6px tracking. */
+/* Builder card: Gilroy-Regular 16, 0.6px tracking, 3px apart. */
 .card {
+  gap: 3px;
   font-size: 16px;
   font-weight: 400;
   line-height: 1;
@@ -23,10 +23,11 @@
   color: var(--color-price);
 }
 
-/* Review panel values are set when the panel is built. */
+/* Review panel: 14/16, 0.5% tracking; struck Medium #6F7882, current SemiBold purple. */
 .panel {
   font-size: 14px;
-  line-height: 1;
+  line-height: 16px;
+  letter-spacing: 0.07px;
 }
 
 .panel .compare {
@@ -37,4 +38,19 @@
 .panel .current {
   font-weight: 600;
   color: var(--color-brand);
+}
+
+/* Tablet review panel (Frame 1736): struck and current prices on one line. */
+@media (min-width: 768px) and (max-width: 1179px) {
+  .panel {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    font-size: 12px;
+  }
 }

@@ -144,3 +144,14 @@ describe('sanitizeSelection', () => {
     for (const key of Object.keys(catalog.initialSelection)) expect(isValidKey(products, key)).toBe(true)
   })
 })
+
+describe('per-product maximum', () => {
+  it('caps the plan at one', () => {
+    const state = run(seed(), { type: 'increment', key: 'cam-unlimited' })
+    expect(state.selection['cam-unlimited']).toBe(1)
+  })
+
+  it('clamps stored values to the product maximum', () => {
+    expect(sanitizeSelection(products, { 'cam-unlimited': 5 })).toEqual({ 'cam-unlimited': 1 })
+  })
+})
