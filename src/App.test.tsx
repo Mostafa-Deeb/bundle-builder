@@ -1,7 +1,7 @@
-import { render, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App from './App'
+import { renderApp } from './test/renderApp'
 
 const panel = () => screen.getByRole('complementary', { name: 'Your security system' })
 const card = (title: string) => screen.getByRole('article', { name: title })
@@ -12,7 +12,7 @@ describe('Save my system for later', () => {
 
   it('restores the saved system after a reload', async () => {
     const user = userEvent.setup()
-    const first = render(<App />)
+    const first = await renderApp()
 
     // Configure: add a doorbell, switch Cam v4 to Black and add one.
     await user.click(screen.getByRole('button', { name: 'Increase quantity of Wyze Duo Cam Doorbell' }))
@@ -23,7 +23,7 @@ describe('Save my system for later', () => {
 
     // Leave and come back.
     first.unmount()
-    render(<App />)
+    await renderApp()
 
     expect(within(panel()).getByText('Welcome back! We restored your saved system.')).toBeInTheDocument()
     expect(within(card('Wyze Duo Cam Doorbell')).getByRole('status')).toHaveTextContent('1')
@@ -36,11 +36,11 @@ describe('Save my system for later', () => {
 
   it('does not keep changes that were never saved', async () => {
     const user = userEvent.setup()
-    const first = render(<App />)
+    const first = await renderApp()
     await user.click(screen.getByRole('button', { name: 'Increase quantity of Wyze Duo Cam Doorbell' }))
     first.unmount()
 
-    render(<App />)
+    await renderApp()
     expect(within(card('Wyze Duo Cam Doorbell')).getByRole('status')).toHaveTextContent('0')
     expect(within(panel()).getByText('$209.87')).toBeInTheDocument()
     expect(within(panel()).queryByText(/welcome back/i)).not.toBeInTheDocument()
@@ -48,7 +48,7 @@ describe('Save my system for later', () => {
 
   it('hides the confirmation once the system changes again', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    await renderApp()
     await user.click(saveLink())
     expect(within(panel()).getByText(/saved!/i)).toBeInTheDocument()
 
@@ -61,7 +61,7 @@ describe('Save my system for later', () => {
       throw new DOMException('QuotaExceededError')
     })
     const user = userEvent.setup()
-    render(<App />)
+    await renderApp()
     await user.click(saveLink())
     expect(within(panel()).getByText(/couldn’t save your system/i)).toBeInTheDocument()
   })
