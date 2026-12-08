@@ -16,7 +16,9 @@ const card = (title: string) => screen.getByRole('article', { name: title })
 describe('ReviewPanel', () => {
   it('shows the seeded system grouped like the design', () => {
     const { panel } = setup()
-    const labels = within(panel).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+    const labels = within(panel)
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
     expect(labels).toEqual(['Cameras', 'Sensors', 'Accessories', 'PlanHome monitoring plan'])
     expect(within(group(panel, 'Cameras')).getAllByRole('listitem')).toHaveLength(2)
     expect(within(group(panel, 'Sensors')).getByText('Wyze Sense Hub (Required)')).toBeInTheDocument()

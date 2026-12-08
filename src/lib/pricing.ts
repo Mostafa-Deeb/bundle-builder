@@ -1,7 +1,6 @@
 import type { Product, Selection } from '../types/catalog'
 
-export const lineKey = (productId: string, variantId?: string) =>
-  variantId ? `${productId}:${variantId}` : productId
+export const lineKey = (productId: string, variantId?: string) => (variantId ? `${productId}:${variantId}` : productId)
 
 export const productIdOf = (key: string) => key.split(':')[0]
 

@@ -142,7 +142,7 @@ export const REVIEW_GROUPS: { category: Category; label: string; mobileLabel?: s
   { category: 'plan', label: 'Plan', mobileLabel: 'Home monitoring plan' },
 ]
 
-const times = (unit: number, quantity: number) => Math.round(unit * 100) * quantity / 100
+const times = (unit: number, quantity: number) => (Math.round(unit * 100) * quantity) / 100
 
 /** Every line with a quantity above zero, grouped and ordered like the catalog. Empty groups are left out. */
 export function reviewGroups(products: Product[], selection: Selection): ReviewGroup[] {

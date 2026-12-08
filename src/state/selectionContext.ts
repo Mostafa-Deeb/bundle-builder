@@ -39,8 +39,7 @@ export function useProductCard(product: Product) {
     locked: Boolean(product.locked),
     increment: () => dispatch({ type: 'increment', key }),
     decrement: () => dispatch({ type: 'decrement', key }),
-    selectVariant: (variantId: string) =>
-      dispatch({ type: 'selectVariant', productId: product.id, variantId }),
+    selectVariant: (variantId: string) => dispatch({ type: 'selectVariant', productId: product.id, variantId }),
   }
 }
 
