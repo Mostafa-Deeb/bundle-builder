@@ -1,6 +1,10 @@
 # Bundle Builder
 
+[![CI](https://github.com/Mostafa-Deeb/bundle-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Mostafa-Deeb/bundle-builder/actions/workflows/ci.yml)
+
 A React prototype of a multi-step security-system bundle builder with a live review panel, built from the EcomExperts Figma design.
+
+**Live demo:** https://bundle-builder-mostafa.netlify.app (catalog API: [`/api/catalog`](https://bundle-builder-mostafa.netlify.app/api/catalog))
 
 ## Getting started
 
