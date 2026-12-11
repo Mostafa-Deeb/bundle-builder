@@ -8,12 +8,16 @@ A React prototype of a multi-step security-system bundle builder with a live rev
 
 ## Getting started
 
-Requirements: Node.js 20.19 or newer (`.nvmrc` pins 22).
+Requirements: Node.js 22.12 or newer (`.nvmrc` pins 22; with nvm, run `nvm use`). No environment variables or other services are needed.
 
 ```bash
+git clone https://github.com/Mostafa-Deeb/bundle-builder.git
+cd bundle-builder
 npm ci
-npm run dev     # http://localhost:5173
+npm run dev     # open http://localhost:5173
 ```
+
+The dev server also serves the catalog API at `/api/catalog`, so nothing else needs to run.
 
 | Script                          | What it does                                     |
 | ------------------------------- | ------------------------------------------------ |
@@ -25,7 +29,7 @@ npm run dev     # http://localhost:5173
 
 CI (GitHub Actions) runs lint, the format check, the unit tests, the build and the end-to-end tests on every push.
 
-**Supported browsers:** Chrome/Edge 111+, Firefox 114+, Safari 16.4+ (macOS and iOS), which is Vite's "Baseline Widely Available" build target. The end-to-end tests run the main flows (seeded load, per-color quantities, card/panel sync, accordion, save and reload, API failure and retry, layouts from 320px to 1440px) in Chromium, Firefox and WebKit, plus Pixel 7 and iPhone 13 emulation. Locally, WebKit needs `npx playwright install --with-deps webkit` once.
+**Supported browsers:** Chrome/Edge 111+, Firefox 114+, Safari 16.4+ (macOS and iOS), which is Vite's "Baseline Widely Available" build target. The end-to-end tests run the main flows (seeded load, per-color quantities, card/panel sync, accordion, save and reload, API failure and retry, layouts from 320px to 1440px) in Chromium, Firefox and WebKit, plus Pixel 7 and iPhone 13 emulation. Before the first `npm run test:e2e`, download the browsers once with `npx playwright install --with-deps` (on Linux, `--with-deps` installs system libraries and asks for sudo).
 
 ## Overview
 
